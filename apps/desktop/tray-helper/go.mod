@@ -2,7 +2,7 @@ module github.com/ludiary/tray-helper
 
 go 1.25.0
 
-toolchain go1.27.3
+toolchain go1.27.5
 
 require (
 	github.com/gogpu/systray v0.3.0
