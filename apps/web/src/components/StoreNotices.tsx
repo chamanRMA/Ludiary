@@ -12,7 +12,7 @@ export function StoreNotices({ status }: { status: StoreStatusDto }) {
   const settings = useQuery(() => api.getSettings());
   const key = scanWarningKey(status);
   const notices = [
-    key ? t(i18next.exists(key) ? key : "errors.generic") : null,
+    key ? t(i18next.exists(key) ? key : "errors.generic", {}) : null, // same call shape as ConnectWizard; i18next 27 narrows key and breaks the one-argument overload
     needsAutoDetection(status.store, settings === undefined || settings === null ? undefined : settings.detection) ? t("connectors.ubisoft.needsAutoDetection") : null,
   ].filter((x): x is string => x !== null);
   return (
